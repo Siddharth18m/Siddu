@@ -1,0 +1,88 @@
+#include <iostream>
+using namespace std;
+
+char board[3][3] = {
+    {'1','2','3'},
+    {'4','5','6'},
+    {'7','8','9'}
+};
+
+// Function to display the board
+void displayBoard() {
+    cout << "\n";
+    for(int i = 0; i < 3; i++) {
+        for(int j = 0; j < 3; j++) {
+            cout << " " << board[i][j] << " ";
+            if(j < 2) cout << "|";
+        }
+        cout << endl;
+        if(i < 2) cout << "---|---|---\n";
+    }
+}
+
+// Function to check win condition
+bool checkWin(char player) {
+    for(int i = 0; i < 3; i++) {
+        // Check rows and columns
+        if((board[i][0] == player && board[i][1] == player && board[i][2] == player) ||
+           (board[0][i] == player && board[1][i] == player && board[2][i] == player))
+            return true;
+    }
+    // Check diagonals
+    if((board[0][0] == player && board[1][1] == player && board[2][2] == player) ||
+       (board[0][2] == player && board[1][1] == player && board[2][0] == player))
+        return true;
+
+    return false;
+}
+
+// Function to place the move
+bool placeMove(int choice, char player) {
+    for(int i = 0; i < 3; i++) {
+        for(int j = 0; j < 3; j++) {
+            if(board[i][j] == choice + '0') {
+                board[i][j] = player;
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+int main() {
+    int choice;
+    char player = 'X';
+    int moves = 0;
+
+    cout << "=== TIC TAC TOE GAME ===\n";
+
+    while(true) {
+        displayBoard();
+        cout << "\nPlayer " << player << ", enter your choice: ";
+        cin >> choice;
+
+        if(choice < 1 || choice > 9 || !placeMove(choice, player)) {
+            cout << "Invalid move! Try again.\n";
+            continue;
+        }
+
+        moves++;
+
+        if(checkWin(player)) {
+            displayBoard();
+            cout << "\n🎉 Player " << player << " wins!\n";
+            break;
+        }
+
+        if(moves == 9) {
+            displayBoard();
+            cout << "\n🤝 Game Draw!\n";
+            break;
+        }
+
+        // Switch player
+        player = (player == 'X') ? 'O' : 'X';
+    }
+
+    return 0;
+}
